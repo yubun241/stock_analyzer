@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <meta name="theme-color" content="#0d1117">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <title>MIRAGE Analyzer</title>
+  <link rel="manifest" href="manifest.json">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<div id="app">
+
+  <header>
+    <h1>藤井工藝　MIRAGE ANALYZER</h1>
+    <p>Japan Stock Technical Analysis</p>
+  </header>
+
+  <div class="input-panel">
+    <div class="field">
+      <div class="field-label">銘柄コード (e.g. 7203.T / 1699.T)</div>
+      <input id="tf-sym" type="text" placeholder="7203.T"
+             autocomplete="off" autocorrect="off" autocapitalize="characters" spellcheck="false">
+    </div>
+    <div class="input-row">
+      <div class="field">
+        <div class="field-label">保有株数</div>
+        <input id="tf-shares" type="number" placeholder="100" min="0">
+      </div>
+      <div class="field">
+        <div class="field-label">取得価格 (¥)</div>
+        <input id="tf-cost" type="number" placeholder="3500" min="0">
+      </div>
+    </div>
+    <div class="period-row">
+      <button class="period-btn active" data-period="1mo">1ヶ月</button>
+      <button class="period-btn"        data-period="3mo">3ヶ月</button>
+      <button class="period-btn"        data-period="6mo">6ヶ月</button>
+    </div>
+    <button id="btn-analyze">🔍　分析開始</button>
+  </div>
+
+  <div id="status">銘柄コードを入力して分析してください</div>
+
+  <div id="cors-note">
+    ⚠️ CORS制限のためプロキシ経由で取得しています (corsproxy.io)
+  </div>
+
+  <div id="signal-badge">
+    <div class="sig-main"></div>
+    <div class="sig-detail"></div>
+    <div class="sig-pnl-wrap"></div>
+  </div>
+
+  <div id="loader">
+    <div class="spinner"></div>
+    <span id="loader-text">データ取得中...</span>
+  </div>
+
+  <div id="chart-wrap"></div>
+
+  <!-- AI チャットパネル -->
+  <div id="ai-panel">
+    <div class="ai-token-row" id="ai-token-row">
+      <span>🔑 HF Token</span>
+      <input id="ai-token-input" type="password" placeholder="hf_xxxxxxxxxxxx">
+      <button class="ai-token-save" id="ai-token-save">Save</button>
+    </div>
+    <div class="ai-header" id="ai-header">
+      <span class="ai-header-icon">🤖</span>
+      <span class="ai-header-title">AI アナリスト</span>
+      <span class="ai-header-model">Mistral-7B-Instruct</span>
+      <button class="ai-toggle-btn" id="ai-toggle">▲</button>
+    </div>
+    <div id="ai-messages"></div>
+    <div class="ai-input-row">
+      <textarea id="ai-input" rows="1" placeholder="AIに質問する..."></textarea>
+      <button id="ai-send">➤</button>
+    </div>
+  </div>
+
+</div>
+<script src="app.js"></script>
+</body>
+</html>
